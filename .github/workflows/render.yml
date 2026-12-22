@@ -1,3 +1,5 @@
+# Render video penuh di GitHub: dibagi jadi beberapa bagian yang jalan paralel, lalu digabung dan diberi suara.
+# Cara pakai: tab Actions -> "render-video" -> Run workflow -> isi nama proyek (folder di projects/) dan jumlah bagian.
 name: render-video
 
 on:
@@ -21,6 +23,8 @@ jobs:
       matrix: ${{ steps.count.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
+      - name: Buka file zip
+        run: unzip -oq "$(ls *.zip | head -1)" -x '.github/*'
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci --omit=dev --no-audit --no-fund
@@ -46,6 +50,8 @@ jobs:
         part: ${{ fromJson(needs.prepare.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
+      - name: Buka file zip
+        run: unzip -oq "$(ls *.zip | head -1)" -x '.github/*'
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Library sistem untuk Chrome
@@ -77,6 +83,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Buka file zip
+        run: unzip -oq "$(ls *.zip | head -1)" -x '.github/*'
       - uses: actions/download-artifact@v4
         with:
           pattern: part-*
