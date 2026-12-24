@@ -7,13 +7,13 @@ on:
     inputs:
       project:
         description: "Nama folder proyek di projects/"
-        default: "menit1"
+        default: "menit2"
       parts:
         description: "Jumlah bagian paralel (maks 20 untuk akun gratis)"
         default: "16"
       audio:
         description: "File suara relatif terhadap folder public/"
-        default: "audio/menit1_mix.wav"
+        default: "audio/menit2_mix.wav"
 
 jobs:
   prepare:
@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Buka file zip
-        run: unzip -oq "$(ls *.zip | head -1)" -x '.github/*'
+        run: unzip -oq "lego-${{ inputs.project }}-github.zip" -x '.github/*'
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci --omit=dev --no-audit --no-fund
@@ -51,7 +51,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Buka file zip
-        run: unzip -oq "$(ls *.zip | head -1)" -x '.github/*'
+        run: unzip -oq "lego-${{ inputs.project }}-github.zip" -x '.github/*'
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Library sistem untuk Chrome
@@ -84,7 +84,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Buka file zip
-        run: unzip -oq "$(ls *.zip | head -1)" -x '.github/*'
+        run: unzip -oq "lego-${{ inputs.project }}-github.zip" -x '.github/*'
       - uses: actions/download-artifact@v4
         with:
           pattern: part-*
